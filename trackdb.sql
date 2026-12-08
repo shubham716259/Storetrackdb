@@ -11,6 +11,8 @@ create table suppliers(
 
 create table supplier_contact(
   contact_id INT PRIMARY KEY AUTO_INCREMENT,
+  contact_name VARCHAR(130) NOt NULL,
+  phone_no VARCHAR(100),
   supplier_id INT,
   designation VARCHAR(50),
   email VARCHAR(120),
@@ -70,6 +72,32 @@ FOREIGN KEY (supplier_id) REFERENCES Suppliers(supplier_id),
 FOREIGN KEY (warehouse_id) REFERENCES warHouses(warehouse_id)                                                                                                                           
 );
 
+create table added_order_items(
+   item_id INT PRIMARY KEY AUTO_INCREMENT,
+   orders_id INT,
+   product_id INT,
+   qty INT NOT NULL,
+   price DECIMAL(10,2) NOT NULL,
+   FOREIGN KEY(orders_Id) REFERENCES purchase_orders,
+   FOREIGN KEY(product_id) REFERENCES Products
+);
+
+create table Bill(
+bill_id INT PRIMARY KEY AUTO_INCREMENT,
+product_id INT,
+delivered_date DATE NOT NULL,
+delivered_by VARCHAR(100),
+FOREIGN KEY(po_id) REFERENCES purchase_orders
+);
+
+create table items_bill(
+  bill_id INT PRIMARY KEY AUTO_INCREMENT,
+  product_id INT,
+  qty_delivered INT NOT NULL,
+  FOREIGN KEY(bill_id) REFERENCES Bill,
+  FOREIGN KEY(product_id) REFERENCES Products(product_id)  
+);
+
 create table dispatch(
   track_id INT PRIMARY KEY AUTO_INCREMENT,
   warehouse_id INT,
@@ -87,4 +115,19 @@ item_qty INT NOT NULL,
 FOREIGN KEY(dispatch_id) REFERENCES dispatch(track_id),
 FOREIGN KEY(product_id) REFERENCES Products(product_id)
 );
+
+INSERT INTO suppliers(supplier_name,city,rating,status) VALUES
+('TechSupply India','Chennai',4.7,4),
+('PureLogistics','Kolkata',4.3,6),
+('MetaFabrics','Chennai',4.5,2),
+('SafeGear Corp','Chennai',4.8,3);
+
+INSERT INTO supplier_contact(supplier_id,contact_name,designation,phone_no,email) VALUES
+(1,'Ankit Bedi', 'Procurement Head','+91-9840123456','ankit@techsupply.in'),
+(2,'Rahul Khan', 'Logistics Manager','+91-9721122334','rahul@purelogistics.in'),
+(3,'Priya Malhotra','Purchase Officer','+91-983004456','priya@metafabrics.in'),
+(4,'Neha Roy', 'Safety Equipment','+91-9841055667','neha@safegearcorp.in');
+
+
+
 
