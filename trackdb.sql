@@ -128,6 +128,23 @@ INSERT INTO supplier_contact(supplier_id,contact_name,designation,phone_no,email
 (3,'Priya Malhotra','Purchase Officer','+91-983004456','priya@metafabrics.in'),
 (4,'Neha Roy', 'Safety Equipment','+91-9841055667','neha@safegearcorp.in');
 
+INSERT INTO categories(category_name,description) VALUES
+('Electronics','Sensors,circuit boards,and power units'),
+('Packaging','corrugated boxes,bubble wrap and pallets'),
+('Safety Gear','Helmets,gloves and reflective vests'),
+('Machinery Parts','Bearings,belts,and industrial valves');
 
+INSERT INTO Products(product_name,category_id,prices_units,Reorder) VALUES
+('Industrial Barcode Scanner',1,4500.00,15),
+('Smart Iot Temp Sensor',1,1200.00,30),
+('Heavy Duty Carton (50-Pack)',2,850.00,50),
+('High-Visibility Safety Vest',3,250.00,40),
+('Steel Ball Bearing Set',4,600.00,25);
+
+
+INSERT INTO wareHouses(warehouse_name,location_city,qty_units) VALUES
+('North Hub - Punjab','Amritsar',50000),
+('Central Hub - NCR', 'Gurugram',80000),
+('West Hub - Maharashtra','Pune',65000);
 
 
