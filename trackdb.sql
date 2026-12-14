@@ -108,7 +108,8 @@ create table dispatch(
   track_date DATE,
   track_name VARCHAR(60),
   track_number VARCHAR(50) UNIQUE,
-  track_status ENUM('packed','in transit','out for delivery','delayed','delivered')
+  track_status ENUM('packed','in transit','out for delivery','delayed','delivered'),
+  FOREIGN KEY (warehouse_id) REFERENCES wareHouses(warehouse_id)
 );
 
 create table items_dispatch(
@@ -619,9 +620,13 @@ BEGIN
  END IF;
  END //
 
-Alter table Products
-ADD CONSTRAINT fk_products_category
-FOREIGN KEY (category_id) REFERENCES categories(category_id);
+-- Alter table Products
+-- ADD CONSTRAINT fk_products_category
+-- FOREIGN KEY (category_id) REFERENCES categories(category_id);
+
+ALTER table dispatch
+ADD CONSTRAINT fk_dispatch_warehouse
+FOREIGN KEY(warehouse_id) REFERENCES warehouses(warehouse_id);
 
 
 
