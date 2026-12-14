@@ -30,7 +30,8 @@ create table Products(
   product_name VARCHAR(100) NOT NULL,
   category_id INT,
   prices_units DECIMAL(10,2) NOT NULL,
-  Reorder INT NOT NULL
+  Reorder INT NOT NULL,
+  FOREIGN KEY (category_id) REFERENCES categories(category_id)
 );
 
 create table wareHouses(
@@ -477,133 +478,152 @@ CREATE TABLE temp_notes (
 
 -- SELECT * FROM suppliers;
 -- SELECT * FROM products;
--- SELECT * FROM inventory_stock
+-- SELECT * FROM inventory_stock;
 
 
-UPDATE suppliers 
-SET rating = 4.9
-WHERE supplier_id = 4;
+-- UPDATE suppliers 
+-- SET rating = 4.9
+-- WHERE supplier_id = 4;
 
-UPDATE products
-SET prices_units = prices_units * 1.05
-WHERE category_id = 1
-AND product_id > 0;
+-- UPDATE products
+-- SET prices_units = prices_units * 1.05
+-- WHERE category_id = 1
+-- AND product_id > 0;
 
-INSERT INTO categories(category_name, description) VALUES 
-('Temp Category', 'To be deleted');
+-- INSERT INTO categories(category_name, description) VALUES 
+-- ('Temp Category', 'To be deleted');
 
-DELETE FROM categories 
-WHERE category_id = 5;
+-- DELETE FROM categories 
+-- WHERE category_id = 5;
 
-SELECT supplier_id, supplier_name, rating
-FROM suppliers
-WHERE supplier_name = 'SafeGear Corp';
+-- SELECT supplier_id, supplier_name, rating
+-- FROM suppliers
+-- WHERE supplier_name = 'SafeGear Corp';
 
-SELECT
-    product_id,
-    product_name,
-    prices_units AS updated_price
-FROM products
-WHERE category_id = 1;
-
-
-SELECT *
-FROM categories
-WHERE category_id = 5;
-
-SELECT product_name, prices_units
-  FROM products
- WHERE prices_units > 500
- ORDER BY prices_units DESC;
-
-SELECT supplier_name, city, rating
-  FROM suppliers
- WHERE city = 'Chennai' AND rating >= 4.5
- ORDER BY rating DESC;
+-- SELECT
+--     product_id,
+--     product_name,
+--     prices_units AS updated_price
+-- FROM products
+-- WHERE category_id = 1;
 
 
-SELECT COUNT(*) AS total_products,
-       MIN(prices_units) AS cheapest,
-       MAX(prices_units) AS costliest,
-       AVG(prices_units) AS average_price,
-       SUM(reorder)      AS total_reorder_level
-  FROM products;
- 
-SELECT warehouse_id, SUM(quantity_avail) AS total_stock
-  FROM inventory_stock
- GROUP BY warehouse_id
-HAVING SUM(quantity_avail) > 50;
+-- SELECT *
+-- FROM categories
+-- WHERE category_id = 5;
 
-SELECT p.product_name, c.category_name
-  FROM products p
-  INNER JOIN categories c ON c.category_id = p.category_id;
- 
+-- SELECT product_name, prices_units
+--   FROM products
+--  WHERE prices_units > 500
+--  ORDER BY prices_units DESC;
 
-SELECT p.product_name, i.warehouse_id, i.quantity_avail
-  FROM products p
-  LEFT JOIN inventory_stock i ON i.product_id = p.product_id;
- 
+-- SELECT supplier_name, city, rating
+--   FROM suppliers
+--  WHERE city = 'Chennai' AND rating >= 4.5
+--  ORDER BY rating DESC;
 
-SELECT w.warehouse_name, d.track_number, d.track_status
-  FROM dispatch d
-  RIGHT JOIN warehouses w ON w.warehouse_id = d.warehouse_id;
- 
 
-SELECT s.supplier_name, po.orders_id
-  FROM suppliers s LEFT JOIN purchase_orders po ON po.supplier_id = s.supplier_id
-UNION
-SELECT s.supplier_name, po.orders_id
-  FROM suppliers s RIGHT JOIN purchase_orders po ON po.supplier_id = s.supplier_id;
-  
-  
-  
-SELECT product_name, prices_units
-FROM products
-WHERE prices_units > (SELECT AVG(prices_units) FROM products);
- 
-SELECT supplier_name FROM suppliers
- WHERE supplier_id IN (SELECT supplier_id FROM purchase_orders);
+-- SELECT COUNT(*) AS total_products,
+--        MIN(prices_units) AS cheapest,
+--        MAX(prices_units) AS costliest,
+--        AVG(prices_units) AS average_price,
+--        SUM(reorder)      AS total_reorder_level
+--   FROM products;
+--  
+-- SELECT warehouse_id, SUM(quantity_avail) AS total_stock
+--   FROM inventory_stock
+--  GROUP BY warehouse_id
+-- HAVING SUM(quantity_avail) > 50;
 
-SELECT i.stock_id, i.warehouse_id, i.quantity_avail
-  FROM inventory_stock i
- WHERE i.quantity_avail > (SELECT AVG(quantity_avail)
-                                 FROM inventory_stock
-                                WHERE warehouse_id = i.warehouse_id);
+-- SELECT p.product_name, c.category_name
+--   FROM products p
+--   INNER JOIN categories c ON c.category_id = p.category_id;
+--  
 
-SELECT city AS city_name FROM suppliers
-UNION
-SELECT location FROM warehouses;
- 
-SELECT product_id FROM inventory_stock
- WHERE product_id IN (SELECT product_id FROM added_order_items);
- 
-SELECT product_id FROM inventory_stock
- WHERE product_id NOT IN (SELECT product_id FROM added_order_items);
- 
- CREATE VIEW v_stock_summary AS
-SELECT p.product_name, w.warehouse_name, i.quantity_avail
-  FROM inventory_stock i
-  JOIN products p   ON p.product_id = i.product_id
-  JOIN warehouses w ON w.warehouse_id = i.warehouse_id;
- 
-SELECT * FROM v_stock_summary WHERE quantity_avail < 50;
- 
-CREATE OR REPLACE VIEW v_stock_summary AS
-SELECT p.product_name, w.warehouse_name, i.quantity_avail, i.last_updated
-  FROM inventory_stock i
-  JOIN products p   ON p.product_id = i.product_id
-  JOIN warehouses w ON w.warehouse_id = i.warehouse_id;
-  DROP VIEW v_stock_summary;
- 
-INSERT INTO suppliers(supplier_id, supplier_name) VALUES (1, 'Test Co');
-INSERT INTO dispatch(warehouse_id, track_number) VALUES (1, 'BD1001');
-INSERT INTO products(product_name, reorder) VALUES (NULL, 10);
-INSERT INTO supplier_contact(contact_name, supplier_id) VALUES ('Test', 99);
-INSERT INTO suppliers(supplier_name, rating) VALUES ('Test Co', 7.5);
-UPDATE inventory_stock SET quantity_available = -3 WHERE stock_id = 1;
-INSERT INTO products(product_name, reorder) VALUES ('Test Item', 10); SELECT units FROM products WHERE product_name = 'Test Item';
-DELETE FROM suppliers WHERE supplier_id = 1;
-UPDATE warehouses SET qty_units = 90000 WHERE warehouse_id = 2;
-DELETE FROM categories WHERE category_name = 'Temp Category';
+-- SELECT p.product_name, i.warehouse_id, i.quantity_avail
+--   FROM products p
+--   LEFT JOIN inventory_stock i ON i.product_id = p.product_id;
+--  
+
+-- SELECT w.warehouse_name, d.track_number, d.track_status
+--   FROM dispatch d
+--   RIGHT JOIN warehouses w ON w.warehouse_id = d.warehouse_id;
+--  
+
+-- SELECT s.supplier_name, po.orders_id
+--   FROM suppliers s LEFT JOIN purchase_orders po ON po.supplier_id = s.supplier_id
+-- UNION
+-- SELECT s.supplier_name, po.orders_id
+--   FROM suppliers s RIGHT JOIN purchase_orders po ON po.supplier_id = s.supplier_id;
+--   
+--   
+--   
+-- SELECT product_name, prices_units
+-- FROM products
+-- WHERE prices_units > (SELECT AVG(prices_units) FROM products);
+--  
+-- SELECT supplier_name FROM suppliers
+--  WHERE supplier_id IN (SELECT supplier_id FROM purchase_orders);
+
+-- SELECT i.stock_id, i.warehouse_id, i.quantity_avail
+--   FROM inventory_stock i
+--  WHERE i.quantity_avail > (SELECT AVG(quantity_avail)
+--                                  FROM inventory_stock
+--                                 WHERE warehouse_id = i.warehouse_id);
+
+-- SELECT city AS city_name FROM suppliers
+-- UNION
+-- SELECT location FROM warehouses;
+--  
+-- SELECT product_id FROM inventory_stock
+--  WHERE product_id IN (SELECT product_id FROM added_order_items);
+--  
+-- SELECT product_id FROM inventory_stock
+--  WHERE product_id NOT IN (SELECT product_id FROM added_order_items);
+--  
+--  CREATE VIEW v_stock_summary AS
+-- SELECT p.product_name, w.warehouse_name, i.quantity_avail
+--   FROM inventory_stock i
+--   JOIN products p   ON p.product_id = i.product_id
+--   JOIN warehouses w ON w.warehouse_id = i.warehouse_id;
+--  
+-- SELECT * FROM v_stock_summary WHERE quantity_avail < 50;
+--  
+-- CREATE OR REPLACE VIEW v_stock_summary AS
+-- SELECT p.product_name, w.warehouse_name, i.quantity_avail, i.last_updated
+--   FROM inventory_stock i
+--   JOIN products p   ON p.product_id = i.product_id
+--   JOIN warehouses w ON w.warehouse_id = i.warehouse_id;
+--   DROP VIEW v_stock_summary;
+--  
+-- INSERT INTO suppliers(supplier_id, supplier_name) VALUES (1, 'Test Co');
+-- INSERT INTO dispatch(warehouse_id, track_number) VALUES (1, 'BD1001');
+-- INSERT INTO products(product_name, reorder) VALUES (NULL, 10);
+-- INSERT INTO supplier_contact(contact_name, supplier_id) VALUES ('Test', 99);
+-- INSERT INTO suppliers(supplier_name, rating) VALUES ('Test Co', 7.5);
+-- UPDATE inventory_stock SET quantity_available = -3 WHERE stock_id = 1;
+-- INSERT INTO products(product_name, reorder) VALUES ('Test Item', 10); SELECT units FROM products WHERE product_name = 'Test Item';
+-- DELETE FROM suppliers WHERE supplier_id = 1;
+-- UPDATE warehouses SET qty_units = 90000 WHERE warehouse_id = 2;
+-- DELETE FROM categories WHERE category_name = 'Temp Category';
+
+
+Delimiter //
+CREATE Trigger trg_no_negative_stock
+BEFORE UPDATE on inventory_stock
+FOR EACH ROW
+BEGIN
+ if NEw.quantity.avail < 0 THEN
+ SIGNAL SQLSTATE '45000'
+ SET message_text = 'Stock is invalid';
+ END IF;
+ END //
+
+Alter table Products
+ADD CONSTRAINT fk_products_category
+FOREIGN KEY (category_id) REFERENCES categories(category_id);
+
+
+
 
 
